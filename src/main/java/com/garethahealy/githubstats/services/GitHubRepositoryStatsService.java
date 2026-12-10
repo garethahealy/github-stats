@@ -6,8 +6,8 @@ import com.garethahealy.githubstats.clients.graphql.generated.Repository;
 import com.garethahealy.githubstats.config.jackson.GraphqlObjectMapper;
 import com.garethahealy.githubstats.model.graphql.GitHubRepoStatsGraphqlData;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.json.JsonObject;
 import org.jboss.logging.Logger;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.io.IOException;
 import java.util.concurrent.ExecutionException;
@@ -29,7 +29,7 @@ public class GitHubRepositoryStatsService {
         Repository answer = null;
 
         try {
-            JsonObject response = gitHubGraphQLClient.getRepoStats(owner, name);
+            ObjectNode response = gitHubGraphQLClient.getRepoStats(owner, name);
             GitHubRepoStatsGraphqlData payload = graphqlResponseMapper.readValue(response.toString(), GitHubRepoStatsGraphqlData.class);
 
             answer = payload.repository();
