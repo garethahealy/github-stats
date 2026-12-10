@@ -5,7 +5,7 @@ import io.smallrye.graphql.client.Response;
 import io.smallrye.graphql.client.dynamic.api.DynamicGraphQLClient;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.json.JsonObject;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -37,7 +37,7 @@ public class GitHubGraphQLClient {
         }
     }
 
-    public JsonObject getRepoStats(String owner, String name) throws ExecutionException, InterruptedException {
+    public ObjectNode getRepoStats(String owner, String name) throws ExecutionException, InterruptedException {
         Response response = client.executeSync(repoStatsQuery, Map.of("owner", owner, "name", name));
         if (response.hasError()) {
             throw new IllegalStateException("GraphQL errors: " + response.getErrors());

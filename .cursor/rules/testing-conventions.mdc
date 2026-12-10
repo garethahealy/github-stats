@@ -23,6 +23,7 @@ alwaysApply: false
 - Use `@QuarkusMainIntegrationTest` for CLI command tests
 - Use `@Launch` annotation to invoke commands with arguments
 - Verify exit codes and output in launch results
+- On IT failure, `DumpQuarkusLogOnFailure` (JUnit Jupiter extension via `META-INF/services`) prints `target/quarkus.log` — useful when `@Launch` fails on exit code before `LaunchResult.echoSystemOut()` runs
 
 ## Example Pattern
 
